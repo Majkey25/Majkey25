@@ -1,0 +1,12 @@
+[environment]
+python-version = "3.11"
+
+[src]
+include = ["scripts"]
+
+[[overrides]]
+include = ["scripts/render_band_scene.py"]
+
+[overrides.analysis]
+# Blender supplies these modules when it runs the renderer.
+allowed-unresolved-imports = ["bpy", "mathutils"]
