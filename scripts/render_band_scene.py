@@ -996,12 +996,9 @@ def main() -> None:
         raise SystemExit("Run with --background; this generator replaces the scene")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", action="store_true")
-    args = cast(
-        RenderOptions,
-        parser.parse_args(
-            sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [],
-            namespace=RenderOptions(),
-        ),
+    args = parser.parse_args(
+        sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [],
+        namespace=RenderOptions(),
     )
     output = REPO / (".reference/tmp" if args.preview else "assets")
     output.mkdir(parents=True, exist_ok=True)
