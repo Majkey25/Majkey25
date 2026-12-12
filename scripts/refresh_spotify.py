@@ -2,6 +2,7 @@
 
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
@@ -12,6 +13,7 @@ SPOTIFY_URL = (
     "&time=0&now_playing=0&profile=off"
 )
 FETCH_TIMEOUT_SECONDS = 30
+MAX_CARD_BYTES = 2_000_000
 
 
 def fetch_card() -> bytes:
@@ -25,11 +27,39 @@ def fetch_card() -> bytes:
 
 
 def validate_card(content: bytes) -> None:
-    root = ElementTree.fromstring(content)
+    if len(content) > MAX_CARD_BYTES:
+        raise ValueError("Response exceeds 2 MB")
+    try:
+        root = ElementTree.fromstring(content)
+    except LookupError as error:
+        raise ValueError("Unknown SVG encoding") from error
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         raise ValueError("Response is not an SVG")
-    if not root.get("aria-label", "").startswith("Last played on Spotify:"):
+    label, _, tracks = root.get("aria-label", "").partition(":")
+    if label != "Last played on Spotify" or not tracks.strip() or len(root) == 0:
         raise ValueError("Response does not contain a Spotify history card")
+
+
+def write_card(destination: Path, content: bytes) -> None:
+    with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
+        staged = Path(directory) / destination.name
+        staged.write_bytes(content)
+        staged.replace(destination)
+
+
+def restore_card(backup: Path, destination: Path) -> None:
+    for snapshot in (backup, destination):
+        try:
+            with snapshot.open("rb") as stream:
+                content = stream.read(MAX_CARD_BYTES + 1)
+            validate_card(content)
+        except (OSError, ValueError, ElementTree.ParseError) as error:
+            if snapshot == destination:
+                raise RuntimeError("No valid Spotify snapshot") from error
+            continue
+        if snapshot != destination:
+            write_card(destination, content)
+        return
 
 
 def refresh_spotify(previous: Path, output: Path) -> None:
@@ -38,8 +68,6 @@ def refresh_spotify(previous: Path, output: Path) -> None:
     backup = previous / "spotify.svg"
     try:
         content = fetch_card()
-        if len(content) > 2_000_000:
-            raise ValueError("Response exceeds 2 MB")
         validate_card(content)
     except (
         OSError,
@@ -47,17 +75,10 @@ def refresh_spotify(previous: Path, output: Path) -> None:
         ValueError,
         ElementTree.ParseError,
     ) as error:
-        try:
-            snapshot = backup if backup.is_file() else destination
-            content = snapshot.read_bytes()
-            validate_card(content)
-        except (OSError, ValueError, ElementTree.ParseError) as backup_error:
-            raise RuntimeError("No valid Spotify snapshot") from backup_error
-        if snapshot != destination:
-            destination.write_bytes(content)
+        restore_card(backup, destination)
         print(f"::warning::Spotify: {type(error).__name__}; keeping previous snapshot")
         return
-    destination.write_bytes(content)
+    write_card(destination, content)
     print("Updated spotify.svg")
 
 
@@ -67,6 +88,6 @@ if __name__ == "__main__":
             sys.argv[2], headers={"User-Agent": "Majkey25-profile-widgets"}
         )
         with urlopen(request, timeout=FETCH_TIMEOUT_SECONDS) as response:
-            sys.stdout.buffer.write(response.read(2_000_001))
+            sys.stdout.buffer.write(response.read(MAX_CARD_BYTES + 1))
     else:
         refresh_spotify(Path(sys.argv[1]), Path(sys.argv[2]))
