@@ -13,72 +13,107 @@ from urllib.error import URLError
 
 from refresh_spotify import refresh_spotify
 
+OLD_CARD = (
+    b'<svg xmlns="http://www.w3.org/2000/svg" '
+    b'aria-label="Last played on Spotify: example"><text>old</text></svg>'
+)
+NEW_CARD = OLD_CARD.replace(b"old", b"new")
+
 
 class SpotifyRefreshTest(unittest.TestCase):
     def test_corrupt_snapshot_does_not_block_refresh(self) -> None:
-        fresh = (
-            b'<svg xmlns="http://www.w3.org/2000/svg" '
-            b'aria-label="Last played on Spotify: example"><text>new</text></svg>'
-        )
         with tempfile.TemporaryDirectory() as directory:
             previous = Path(directory) / "previous"
             previous.mkdir()
-            (previous / "spotify.svg").write_bytes(b"<svg")
+            backup = previous / "spotify.svg"
+            backup.write_bytes(b"<svg")
             output = Path(directory) / "output"
-            with patch("refresh_spotify.fetch_card", return_value=fresh):
+            destination = output / "spotify.svg"
+            with patch("refresh_spotify.fetch_card", return_value=NEW_CARD):
                 refresh_spotify(previous, output)
-            self.assertEqual((output / "spotify.svg").read_bytes(), fresh)
+            self.assertEqual(destination.read_bytes(), NEW_CARD)
             with patch("refresh_spotify.fetch_card", side_effect=URLError("offline")):
                 with self.assertRaisesRegex(RuntimeError, "No valid Spotify snapshot"):
                     refresh_spotify(previous, Path(directory) / "empty")
-                with patch.object(
-                    Path, "write_bytes", side_effect=PermissionError("read-only")
+                for name, invalid in (
+                    ("missing", None),
+                    ("truncated", b"<svg"),
+                    ("oversized", OLD_CARD.ljust(2_000_001)),
                 ):
-                    refresh_spotify(Path(directory) / "missing", output)
-            self.assertEqual((output / "spotify.svg").read_bytes(), fresh)
+                    if invalid is None:
+                        backup.unlink()
+                    else:
+                        backup.write_bytes(invalid)
+                    with (
+                        self.subTest(backup=name),
+                        patch.object(Path, "write_bytes", side_effect=PermissionError),
+                    ):
+                        refresh_spotify(previous, output)
+                        self.assertEqual(destination.read_bytes(), NEW_CARD)
 
     def test_refresh_and_outage_fallback(self) -> None:
-        card = (
-            b'<svg xmlns="http://www.w3.org/2000/svg" '
-            b'aria-label="Last played on Spotify: example"><text>old</text></svg>'
-        )
-        fresh = card.replace(b"old", b"new")
         with tempfile.TemporaryDirectory() as directory:
             previous = Path(directory) / "previous"
             previous.mkdir()
-            (previous / "spotify.svg").write_bytes(card)
+            (previous / "spotify.svg").write_bytes(OLD_CARD)
             output = Path(directory) / "output"
+            fresh = NEW_CARD.ljust(2_000_000)
             with patch("refresh_spotify.fetch_card", return_value=fresh):
                 refresh_spotify(previous, output)
             self.assertEqual((output / "spotify.svg").read_bytes(), fresh)
-            for failure in (
-                URLError("offline"),
-                b"<html>Unavailable</html>",
-                b"<svg",
-                b'<svg xmlns="http://www.w3.org/2000/svg"><text>Error</text></svg>',
-                b"x" * 2_000_001,
+            for name, failure in (
+                ("offline", URLError("offline")),
+                ("html", b"<html>Unavailable</html>"),
+                ("truncated", b"<svg"),
+                ("encoding", b'<?xml version="1.0" encoding="unknown"?>' + NEW_CARD),
+                (
+                    "error",
+                    b'<svg xmlns="http://www.w3.org/2000/svg"><text>Error</text></svg>',
+                ),
+                ("empty", NEW_CARD.replace(b"<text>new</text>", b"")),
+                ("no tracks", NEW_CARD.replace(b"example", b" ")),
+                ("oversized", fresh + b" "),
             ):
                 with (
-                    self.subTest(failure=type(failure).__name__),
-                    patch(
-                        "refresh_spotify.fetch_card",
-                        side_effect=[failure],
-                    ),
+                    self.subTest(failure=name),
+                    patch("refresh_spotify.fetch_card", side_effect=[failure]),
                     redirect_stdout(io.StringIO()),
                 ):
+                    (output / "spotify.svg").write_bytes(NEW_CARD)
                     refresh_spotify(previous, output)
-                self.assertEqual((output / "spotify.svg").read_bytes(), card)
-            with patch("refresh_spotify.fetch_card", side_effect=URLError("offline")):
-                with self.assertRaisesRegex(RuntimeError, "No valid Spotify snapshot"):
-                    refresh_spotify(
-                        Path(directory) / "missing", Path(directory) / "empty"
-                    )
+                    self.assertEqual((output / "spotify.svg").read_bytes(), OLD_CARD)
+            with (
+                patch("refresh_spotify.fetch_card", side_effect=URLError("offline")),
+                self.assertRaisesRegex(RuntimeError, "No valid Spotify snapshot"),
+            ):
+                refresh_spotify(Path(directory) / "missing", Path(directory) / "empty")
+
+    def test_interrupted_write_preserves_existing_card(self) -> None:
+        def partial_write(path: Path, content: bytes) -> int:
+            with path.open("wb") as stream:
+                stream.write(content[:4])
+            raise OSError("disk full")
+
+        with tempfile.TemporaryDirectory() as directory:
+            previous = Path(directory) / "previous"
+            previous.mkdir()
+            (previous / "spotify.svg").write_bytes(NEW_CARD)
+            output = Path(directory) / "output"
+            output.mkdir()
+            destination = output / "spotify.svg"
+            for response in (NEW_CARD, URLError("offline")):
+                destination.write_bytes(OLD_CARD)
+                with (
+                    self.subTest(response=type(response).__name__),
+                    patch("refresh_spotify.fetch_card", side_effect=[response]),
+                    patch.object(Path, "write_bytes", partial_write),
+                ):
+                    with self.assertRaisesRegex(OSError, "disk full"):
+                        refresh_spotify(previous, output)
+                    self.assertEqual(destination.read_bytes(), OLD_CARD)
+                    self.assertEqual(list(output.iterdir()), [destination])
 
     def test_real_http_refresh_and_slow_response_fallback(self) -> None:
-        fresh = (
-            b'<svg xmlns="http://www.w3.org/2000/svg" '
-            b'aria-label="Last played on Spotify: example"><text>new</text></svg>'
-        )
         stopped = Event()
         requested = Event()
         disconnected = Event()
@@ -90,7 +125,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                     self.send_response(200)
                     self.end_headers()
                 if self.path == "/fresh":
-                    self.wfile.write(fresh)
+                    self.wfile.write(NEW_CARD)
                     return
                 try:
                     while not stopped.wait(0.05):
@@ -106,8 +141,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as directory:
                     previous = Path(directory) / "previous"
                     previous.mkdir()
-                    old = fresh.replace(b"new", b"old")
-                    (previous / "spotify.svg").write_bytes(old)
+                    (previous / "spotify.svg").write_bytes(OLD_CARD)
                     output = Path(directory) / "output"
                     for route in ("fresh", "slow-body", "slow-headers"):
                         requested.clear()
@@ -127,7 +161,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                             self.assertTrue(requested.is_set())
                             self.assertEqual(
                                 (output / "spotify.svg").read_bytes(),
-                                fresh if route == "fresh" else old,
+                                NEW_CARD if route == "fresh" else OLD_CARD,
                             )
                             if route != "fresh":
                                 self.assertIn("TimeoutExpired", messages.getvalue())

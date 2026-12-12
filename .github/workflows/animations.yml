@@ -43,6 +43,15 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=6144
 
+      - name: Require both contribution graphs
+        run: |
+          for graph in dist/pacman-contribution-graph.svg dist/pacman-contribution-graph-dark.svg; do
+            if [[ ! -f "$graph" || ! -s "$graph" ]]; then
+              echo "::error::Missing or empty contribution graph: $graph"
+              exit 1
+            fi
+          done
+
       - name: Refresh Spotify snapshot
         run: python3 scripts/refresh_spotify.py .reference/tmp/previous dist
 
