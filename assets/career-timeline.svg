@@ -39,7 +39,7 @@
     <rect x="360" y="318" width="570" height="16" rx="8"/>
   </g>
   <g class="bars">
-    <rect x="360" y="78" width="275.5" height="16" rx="8" fill="#133963"/>
+    <rect x="360" y="78" width="275.5" height="16" rx="8" fill="#777777"/>
     <rect x="360" y="126" width="285" height="16" rx="8" fill="#3ca0da"/>
     <rect x="635.5" y="174" width="190" height="16" rx="8" fill="#58d7a1"/>
     <rect x="664" y="222" width="266" height="16" rx="8" fill="#ec741b"/>
