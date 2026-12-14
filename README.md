@@ -86,7 +86,7 @@ Alongside development, I study **Software Engineering at Tomas Bata University i
 
 ## Career so far
 
-![Career timeline through 2027: SPŠ Zlín Mechanical Engineering, Sep 2021–May 2025; Azure Programming at the Microsoft-supported Student Trainee Center (STC), Jan 2023–Jun 2025; AI and full-stack development at OKsystem, Jun 2025–present; Software Engineering at UTB Zlín, Sep 2025–May 2030 (expected); AI safety and red teaming, May–Oct 2026. OKsystem and UTB bars reach 2027 with arrows showing continuation.](assets/career-timeline.svg)
+![Career from 2023 through 2027. The left arrow marks an earlier start. SPŠ Zlín Mechanical Engineering, Sep 2021–May 2025. Azure Programming at the Microsoft-supported Student Trainee Center (STC), Jan 2023–Jun 2025. AI and full-stack development at OKsystem, Jun 2025–Feb 2027. Software Engineering at UTB Zlín, Sep 2025–May 2030 (expected). AI safety and red teaming, May–Oct 2026. AI Product Manager at Seznam.cz from Feb 2027. Right arrows show that Seznam.cz and UTB continue beyond the chart.](assets/career-timeline.svg)
 
 ---
 
