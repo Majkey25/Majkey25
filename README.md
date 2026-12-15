@@ -9,7 +9,7 @@
 
 <table align="right">
 <tr>
-<td width="316" align="left">
+<td width="281" align="left">
 <sub><sub><pre aria-label="ASCII portrait of Matěj Teplý">
                        .,:;+oo*#**+ii!!!;,.
                 ;: .ic8@@@%#8@@@@@@@@@@@8v;,
@@ -36,9 +36,9 @@
                      i;!*88@@8%*cvvo+!i;::;i;.,88%@@
                    *@8 .::;ivc*cvo+i;::,:;:.,8@@@@@@,
                  .@@@%,,,::::::,,,,:::::,..*@@@@@@@@@@;
-              v@@@@@@@i. .,,,::,,,,,,.  .+@@@@@@@@@@@@@@@v
-         ,i#8@@@@@@@@@@o:.          .,i8@@@@@@@@@@@@@@@@@@@8*
-     ,+*%8###############*ovv+!+vo*##########################
+              v@@@@@@@i. .,,,::,,,,,,.  .+@@@@@@@@@@@@*
+         ,i#8@@@@@@@@@@o:.          .,i8@@@@@@@@@@@@8+,
+     ,+*%8###############*ovv+!+vo*#############*o+:.
 </pre></sub></sub>
 </td>
 </tr>
@@ -46,7 +46,7 @@
 
 <table>
 <tr>
-<td width="510" valign="top">
+<td width="535" valign="top">
 
 I'm a **Full-Stack AI/ML Engineer & Backend Developer**. I build LLM applications, Python services, automation, and interfaces that connect them into usable products.
 
