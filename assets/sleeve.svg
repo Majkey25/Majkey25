@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="name description">
+  <title id="name">Matěj Teplý, known as Majkey</title>
+  <desc id="description">AI engineer and backend developer. A vinyl record slips out of a blue sleeve printed with a sound wave.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="960" height="320" rx="18"/></clipPath>
+    <path id="cover" d="M0 0H595V124a40 40 0 0 0 0 72V320H0Z"/>
+    <clipPath id="sleeve"><use xlink:href="#cover"/></clipPath>
+    <linearGradient id="shadow">
+      <stop stop-color="#02030c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#02030c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#10121b"/>
+      <stop offset=".28" stop-color="#202334"/>
+      <stop offset=".435" stop-color="#42485d"/>
+      <stop offset=".48" stop-color="#292e43"/>
+      <stop offset=".57" stop-color="#0b0d17"/>
+      <stop offset="1" stop-color="#181a26"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#c5e1fc" stop-opacity=".26"/>
+      <stop offset=".5" stop-color="#c5e1fc" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c5e1fc" stop-opacity=".22"/>
+    </linearGradient>
+    <g id="band" fill="none" stroke="#969eb5" stroke-width=".85">
+      <circle r="219"/><circle r="216"/><circle r="213"/><circle r="210"/>
+      <circle r="207"/><circle r="204"/><circle r="201"/><circle r="198"/>
+    </g>
+    <g id="grooves">
+      <use xlink:href="#band"/><use xlink:href="#band" transform="scale(.86)"/>
+      <use xlink:href="#band" transform="scale(.74)"/><use xlink:href="#band" transform="scale(.64)"/>
+      <use xlink:href="#band" transform="scale(.55)"/><use xlink:href="#band" transform="scale(.475)"/>
+    </g>
+    <path id="wave" d="M-25 272C60 272 90 205 178 234S286 334 397 277S530 169 630 211"/>
+    <g id="lines">
+      <use xlink:href="#wave"/>
+      <use xlink:href="#wave" y="6"/>
+      <use xlink:href="#wave" y="12"/>
+      <use xlink:href="#wave" y="18"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, sans-serif">
+    <rect width="960" height="320" fill="#b9d1ff"/>
+    <g transform="translate(712 160)">
+      <circle cx="4" cy="8" r="235" fill="#0b1740" opacity=".24"/>
+      <circle r="234" fill="#080a10" stroke="#131521" stroke-width="2"/>
+      <circle r="230" fill="url(#shine)" stroke="#464d60"/>
+      <path d="M0 0L45-223A228 228 0 0 1 152-170ZM0 0L-45 223A228 228 0 0 1-152 170Z" fill="url(#reflection)"/>
+      <path d="M0 0L99-206L125-191ZM0 0L-99 206L-125 191Z" fill="#e1edff" opacity=".08"/>
+      <use xlink:href="#grooves" opacity=".37"/>
+      <g fill="none" stroke="#060812" stroke-width="3">
+        <circle r="193"/><circle r="166"/><circle r="144"/><circle r="124"/><circle r="107"/>
+      </g>
+      <circle r="91" fill="#111320" stroke="#484e64"/>
+      <circle r="84" fill="#ff7046" stroke="#080a11" stroke-width="4"/>
+      <circle r="76" stroke="#151626" stroke-width="1.5" fill="none"/>
+      <g fill="#111421" text-anchor="middle" transform="rotate(-14)">
+        <path d="M-18-20V-54L0-27L18-54V-20" stroke="#111421" fill="none" stroke-width="13" stroke-miterlimit="2"/>
+        <path d="M-18-26V-46L0-27L18-46V-26" stroke="#ff7046" fill="none" stroke-width="3"/>
+        <path d="M-62 0H-27M27 0H62" stroke="#151626" stroke-width="1.5"/>
+        <text y="36" font-size="27" font-weight="bold" letter-spacing="-1">Majkey</text>
+        <text y="57" font-size="12" font-weight="bold">33 ⅓</text>
+      </g>
+      <circle r="7" fill="#b9d1ff" stroke="#16182a" stroke-width="3"/>
+    </g>
+    <path d="M572 0H644V320H572Z" fill="url(#shadow)"/>
+    <use xlink:href="#cover" fill="#304ff5"/>
+    <g clip-path="url(#sleeve)" stroke="#b9d1ff" fill="none" stroke-width="2.4">
+      <use xlink:href="#lines"/>
+      <use xlink:href="#lines" y="24"/>
+      <use xlink:href="#lines" y="48"/>
+      <use xlink:href="#lines" y="72"/>
+      <use xlink:href="#lines" y="96"/>
+      <use xlink:href="#lines" y="120"/>
+    </g>
+    <g fill="#fafbff">
+      <text x="35" y="116" font-size="94" font-weight="bold" letter-spacing="-3" textLength="502" lengthAdjust="spacingAndGlyphs">Matěj Teplý</text>
+      <text x="41" y="176" font-size="32" textLength="465" lengthAdjust="spacingAndGlyphs">AI engineer &amp; backend developer</text>
+    </g>
+  </g>
+</svg>

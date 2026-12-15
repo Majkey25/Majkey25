@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="36" viewBox="0 0 102 36" role="img" aria-label="Instagram">
+  <style>
+    rect { fill: #edf2ff; }
+    text { fill: #101527; }
+    g { color: #c82b60; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #242d42; }
+      text { fill: #f5f8ff; }
+      g { color: #ff84a9; }
+    }
+  </style>
+  <rect x="3" y="1" width="98" height="34" rx="9"/>
+  <g transform="translate(20 18)" stroke="currentColor" stroke-width="1.7" fill="none">
+    <path d="M-3.5-7.5H3.5Q7.5-7.5 7.5-3.5V3.5Q7.5 7.5 3.5 7.5H-3.5Q-7.5 7.5-7.5 3.5V-3.5Q-7.5-7.5-3.5-7.5Z"/>
+    <circle r="3.6"/><circle cx="4.3" cy="-4.3" r=".25"/>
+  </g>
+  <text x="33" y="22.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold">Instagram</text>
+</svg>
