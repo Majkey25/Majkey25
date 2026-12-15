@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="477" viewBox="0 0 360 477" role="img" aria-labelledby="title">
+  <title id="title">Work and education from 2021 to 2027</title>
+  <style>
+    text { font: 600 17px "Segoe UI", Arial, sans-serif; fill: #1f2328; }
+    .date text, .years text { font-size: 14px; fill: #57606a; font-weight: 400; }
+    .tracks { stroke: #f0f3f6; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .date text, .years text { fill: #acb6c1; }
+      .tracks { stroke: #242d38; }
+    }
+  </style>
+  <g class="years" text-anchor="middle">
+    <text x="36" y="19">2023</text>
+    <text x="108" y="19">2024</text>
+    <text x="180" y="19">2025</text>
+    <text x="252" y="19">2026</text>
+    <text x="324" y="19">2027</text>
+  </g>
+  <g stroke-width="12" stroke-linecap="round" fill="none">
+    <path class="tracks" d="M6 38H354M6 113H354M6 188H354M6 263H354M6 338H354M6 413H354"/>
+    <!-- Each month spans six units. Round caps add six units to each end. -->
+    <path stroke="#777" d="M6 38H168M246 338H270"/>
+    <path stroke="#3ca0da" d="M6 113H174"/>
+    <path stroke="#58d7a1" d="M180 188H288"/>
+    <path stroke="#ec741b" d="M198 263H354"/>
+    <path stroke="#c00" d="M300 413H354"/>
+    <path stroke="black" stroke-width="2" d="M10 35l-4 3 4 3M350 260l4 3-4 3M350 410l4 3-4 3"/>
+  </g>
+  <g>
+    <text x="1" y="66">Mechanical Engineering · SPŠ Zlín</text>
+    <text x="1" y="141">STC · Supported by Microsoft</text>
+    <text x="1" y="216">AI / Full Stack · OKsystem</text>
+    <text x="1" y="291">Software Engineering · UTB Zlín</text>
+    <text x="1" y="366">AI Safety &amp; Red Teaming</text>
+    <text x="1" y="441">AI Product Manager · Seznam.cz</text>
+  </g>
+  <g class="date">
+    <text x="1" y="86">Sep 2021–May 2025</text>
+    <text x="1" y="161">Azure Programming · Jan 2023–Jun 2025</text>
+    <text x="1" y="236">Jun 2025–Feb 2027</text>
+    <text x="1" y="311">Sep 2025–May 2030 (expected)</text>
+    <text x="1" y="386">May–Oct 2026</text>
+    <text x="1" y="461">From Feb 2027</text>
+  </g>
+</svg>
