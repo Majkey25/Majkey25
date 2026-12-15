@@ -7,17 +7,10 @@
   <a href="https://init-chat.majkeylab.workers.dev/"><img src="assets/portfolio.svg" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/matejteply/"><img src="assets/linkedin.svg" alt="LinkedIn" /></a><a href="https://www.instagram.com/_majkey_/"><img src="assets/instagram.svg" alt="Instagram" /></a>
 </p>
 
-<table align="right">
-<tr>
-<td width="281" align="left">
-<img src="https://github.com/user-attachments/assets/f9c5e42b-e334-4915-b855-0cbe27709a14" width="300" alt="Matěj Teplý playing drums on stage" />
-</td>
-</tr>
-</table>
-
 <table>
 <tr>
-<td width="535" valign="top">
+<td>
+<img align="right" src="https://github.com/user-attachments/assets/f9c5e42b-e334-4915-b855-0cbe27709a14" width="51%" alt="Matěj Teplý playing drums on stage" />
 
 I'm a **Full-Stack AI/ML Engineer & Backend Developer**. I build LLM applications, Python services, automation, and interfaces that connect them into usable products.
 
@@ -27,9 +20,7 @@ I completed the Microsoft-supported **[Student Trainee Center (STC)](https://stu
 
 Outside work, I build **developer tools, Android applications, and websites**. My projects cover project and release tracking, prompt and agent instructions, document scanning, offline music tools, weather data, and the WeTheGods website.
 
-In my own projects, I research and prototype AI tools, testing their practical fit and integration trade-offs. I'm interested in how these systems find relevant information, handle missing context, and behave when a model or service fails.
-
-I'm **eager to learn new things**, deepen my understanding of AI/ML, and test new tools through practical projects. I like comparing approaches and understanding why they succeed or fail.
+In my own projects, I research and prototype AI tools, testing their practical fit and integration trade-offs. I'm interested in how these systems find relevant information, handle missing context, and behave when a model or service fails.<br>I'm **eager to learn new things**, deepen my understanding of AI/ML, and test new tools through practical projects. I like comparing approaches and understanding why they succeed or fail.
 
 Alongside development, I study **Software Engineering at Tomas Bata University in Zlín**, combining the degree with professional work and independent projects.
 
