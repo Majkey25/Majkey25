@@ -10,8 +10,8 @@
   <a href="https://www.instagram.com/_majkey_/" target="_blank">
     <img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=for-the-badge" height="25" alt="Instagram" />
   </a>
-  <a href="https://discordapp.com/users/529408301193101352" target="_blank">
-    <img src="https://img.shields.io/badge/Discord-7289DA?logo=discord&logoColor=white&style=for-the-badge" height="25" alt="Discord" />
+  <a href="https://init-chat.majkeylab.workers.dev/" target="_blank">
+    <img src="https://img.shields.io/badge/Portfolio-3451F5?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM2IDM2IDQ0MCA0NDAiIGZpbGw9Im5vbmUiIHN0cm9rZS1taXRlcmxpbWl0PSIyLjUiPjxwYXRoIGQ9Ik0xMzQgNDQ2VjY2bDEyMiAyMTJMMzc4IDY2djM4MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxMDIiLz48cGF0aCBkPSJNMTM0IDM3OVYxNTBsMTIyIDEyOEwzNzggMTUwdjIyOSIgc3Ryb2tlPSIjMzQ1MWY1IiBzdHJva2Utd2lkdGg9IjMwIi8%2BPC9zdmc%2B" height="25" alt="Portfolio" />
   </a>
 </div>
 
