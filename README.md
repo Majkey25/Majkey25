@@ -7,9 +7,46 @@
   <a href="https://init-chat.majkeylab.workers.dev/"><img src="assets/portfolio.svg" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/matejteply/"><img src="assets/linkedin.svg" alt="LinkedIn" /></a><a href="https://www.instagram.com/_majkey_/"><img src="assets/instagram.svg" alt="Instagram" /></a>
 </p>
 
+<table align="right">
+<tr>
+<td width="316" align="left">
+<sub><sub><pre aria-label="ASCII portrait of Matěj Teplý">
+                       .,:;+oo*#**+ii!!!;,.
+                ;: .ic8@@@%#8@@@@@@@@@@@8v;,
+               ,ic8@@8@%##%#**#8@@@88@@8@@@%*,
+             .v8@%8#*o!vc##8%*o#%#88@8%@@@@@@*,
+       .,:;;c#%#@8c!;,;ii!o*%!ccc*%##@@@8@@@@8v,
+      .:;v!+c#+;.   .,.,,:::ivc**%%8@%+ccv*@@##%i
+     ,:++!!v#o;           .::;;i!+vv*vvcv#*c@@@@@8%co,
+     +o;!+o8vi.            ;!,.:ivo++v#**%*#@@@@%**8c,
+     i+,,!+#8:              ..;!!;iv+ivc8cov8#@@8%*@@;
+     ':;:oc%:.              .    .::;ocoo%8#%c#*c%#@@*
+      ;.;o#@;:ii;;,.      .,;i+o**oovvo**vvv#%%@%8*vi
+     ,:,ivv#*oh%8@88o:. .i*%888%#**ccocccvov*8##o!%!,
+   ,   ::io!;'(o@);;:   .!;'(o@);;^i;!++o+vc8##*+vcv;,
+      . .oi. :,,..'     ;i:..,.,' .,:;+v++#8#cc+o!:oo;
+        ,;.:!,..     .  .;i!:    :,;ii+cvvcvo+i:iv++!!;
+        i;  ';:,.  .:  .;c*#v, ..,::!+ocvov*#*c*coi!+!
+       :   .i;,..  ':+i;**!;'. .,:;i!++vo+ooc#v*vv+:;+
+           .:;:,.   . .:..   .,:;ii!+oooo+*#o*!i;,!!
+             ::, .,:i++i!+oo+i;,::ii!+ovvvo!##%#o+;:.
+             ':;,.  ':;;;:;'  .::;!!ovc*v+!+c+!+.:i:;
+               .:;,..        .:;i+v*#*v+!ii!vc!,,:,:
+                  '::,..  .:i+c#%%#co+!iiii!++@@@@8
+                     i;!*88@@8%*cvvo+!i;::;i;.,88%@@
+                   *@8 .::;ivc*cvo+i;::,:;:.,8@@@@@@,
+                 .@@@%,,,::::::,,,,:::::,..*@@@@@@@@@@;
+              v@@@@@@@i. .,,,::,,,,,,.  .+@@@@@@@@@@@@@@@v
+         ,i#8@@@@@@@@@@o:.          .,i8@@@@@@@@@@@@@@@@@@@8*
+     ,+*%8###############*ovv+!+vo*##########################
+</pre></sub></sub>
+</td>
+</tr>
+</table>
+
 <table>
 <tr>
-<td width="60%" valign="top">
+<td width="510" valign="top">
 
 I'm a **Full-Stack AI/ML Engineer & Backend Developer**. I build LLM applications, Python services, automation, and interfaces that connect them into usable products.
 
@@ -24,11 +61,6 @@ In my own projects, I research and prototype AI tools, testing their practical f
 I'm **eager to learn new things**, deepen my understanding of AI/ML, and test new tools through practical projects. I like comparing approaches and understanding why they succeed or fail.
 
 Alongside development, I study **Software Engineering at Tomas Bata University in Zlín**, combining the degree with professional work and independent projects.
-
-</td>
-<td width="40%" align="center">
-
-<img src="assets/portrait-ascii.svg" width="300" alt="ASCII portrait of Matěj Teplý" />
 
 </td>
 </tr>
