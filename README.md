@@ -58,9 +58,9 @@ I play bass and sing backing vocals in **[WETHEGODS](https://majkey25.github.io/
 [Listen to WETHEGODS](https://open.spotify.com/artist/0t37G5AusfBBeHTv85jxj9) · [Instagram](https://www.instagram.com/_majkey_/)
 
 <p align="center">
-  <a href="https://open.spotify.com/user/an3l6poe03o6g6htrdrs0hgjy"><img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/spotify.svg" width="480" alt="Recently played Spotify tracks" /></a>
+  <img src="assets/drums.webp" width="181" alt="Matěj Teplý playing drums on stage" />
   &nbsp;
-  <img src="assets/drums.webp" width="290" alt="Matěj Teplý playing drums on stage" />
+  <a href="https://open.spotify.com/user/an3l6poe03o6g6htrdrs0hgjy"><img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/spotify.svg" width="300" alt="Recently played Spotify tracks" /></a>
 </p>
 
 ## GitHub activity
