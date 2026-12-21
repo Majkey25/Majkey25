@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="48" viewBox="0 0 480 48" role="img" aria-labelledby="title">
+  <title id="title">Retrieval and evaluation, Python APIs, Kotlin for Android, audio processing</title>
+  <style>
+    text { font: 600 21px monospace; fill: #0969da; }
+    @media (prefers-color-scheme: dark) { text { fill: #58a6ff; } }
+  </style>
+  <text x="240" y="31" text-anchor="middle">Retrieval · Python · Kotlin · Audio</text>
+</svg>

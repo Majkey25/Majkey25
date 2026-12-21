@@ -1,91 +1,67 @@
 <h1 align="center">
-  <img src="assets/header.svg" width="800" alt="Matěj &quot;Majkey&quot; Teplý" />
+  <img src="assets/matej-teply.png" width="14%" align="middle" alt="Portrait of Matěj Teplý" />
+  <img src="assets/header.svg" width="66%" align="middle" alt="Matěj &quot;Majkey&quot; Teplý" />
 </h1>
-<p align="center"><b>Full-Stack AI/ML Engineer &amp; Backend Developer</b></p>
+<p align="center"><b>AI Engineer &amp; Backend Developer</b></p>
 
 <p align="center">
-  <a href="https://init-chat.majkeylab.workers.dev/"><img src="assets/portfolio.svg" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/matejteply/"><img src="assets/linkedin.svg" alt="LinkedIn" /></a><a href="https://www.instagram.com/_majkey_/"><img src="assets/instagram.svg" alt="Instagram" /></a>
+  <a href="https://init-chat.majkeylab.workers.dev/"><img src="assets/portfolio.svg" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/matejteply/"><img src="assets/linkedin.svg" alt="LinkedIn" /></a>
 </p>
 
-<table>
-<tr>
-<td>
-<img align="right" src="https://github.com/user-attachments/assets/f9c5e42b-e334-4915-b855-0cbe27709a14" width="51%" alt="Matěj Teplý playing drums on stage" />
+At **[OKsystem](https://www.oksystem.com/en)**, I build AI assistants that search company documents. I write the Python services that retrieve relevant passages and test whether the answers match the sources.
 
-I'm a **Full-Stack AI/ML Engineer & Backend Developer**. I build LLM applications, Python services, automation, and interfaces that connect them into usable products.
+When an assistant gets an answer wrong, I want to know why. Did it miss the right document or misread the passage it found?
 
-At **[OKsystem a.s.](https://www.oksystem.com/en)**, I develop and evaluate AI chatbots and RAG pipelines. My work spans retrieval, context and prompt design, model integration, REST APIs, databases, and frontend implementation.
+I study software engineering at **Tomas Bata University in Zlín**. Outside work, I build Android apps and play bass in WETHEGODS.
 
-I completed the Microsoft-supported **[Student Trainee Center (STC)](https://studentstc.cz/en)** program in Azure programming. My capstone, **Music Analyzer**, is a Python/Flask project for audio stem separation, built with Librosa, Spleeter, and Demucs.
-
-Outside work, I build **developer tools, Android applications, and websites**. My projects cover project and release tracking, prompt and agent instructions, document scanning, offline music tools, weather data, and the WeTheGods website.
-
-In my own projects, I research and prototype AI tools, testing their practical fit and integration trade-offs. I'm interested in how these systems find relevant information, handle missing context, and behave when a model or service fails.<br>I'm **eager to learn new things**, deepen my understanding of AI/ML, and test new tools through practical projects. I like comparing approaches and understanding why they succeed or fail.
-
-Alongside development, I study **Software Engineering at Tomas Bata University in Zlín**, combining the degree with professional work and independent projects.
-
-</td>
-</tr>
-</table>
-
-<div align="center">
-  <img src="assets/typing.svg" width="800" alt="LLM applications and agent workflows; Python backends and APIs; retrieval and evaluation; React, TypeScript, Kotlin, and Android" />
-</div>
-
-## What I build
-
-> [!NOTE]
-> I build AI applications, backend services, and the interfaces that bring them together. My work includes chatbots, RAG pipelines, retrieval, model integration, and evaluation.
-
-- **Knowledge-backed chatbots:** Build retrieval and context flows that connect language models to relevant information from their knowledge bases.
-- **Full-stack integration:** Connect LLM services to Python backends, REST APIs, databases, automation, and user-facing interfaces.
-- **Evaluation and debugging:** Test answers and retrieval behavior, investigate failures, and improve prompts, context, performance, and code quality.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/skills.svg" />
+    <img src="assets/typing.svg" width="390" alt="Retrieval and evaluation, Python APIs, Kotlin for Android, audio processing" />
+  </picture>
+</p>
 
 ## Selected work
 
-| Project | What it does |
-| --- | --- |
-| **[project-board-showcase](https://github.com/Majkey25/project-board-showcase)** | Project and release board separating workflow phases from deployed versions. Public showcase; application source is private. |
-| **[ScanIt](https://github.com/Majkey25/ScanIt)** | Android document scanner with on-device OCR, local document operations, and PDF/image export. |
-| **[TuneItAll](https://github.com/Majkey25/TuneItAll)** | Offline Android tuner for guitar, bass, ukulele, and chromatic tuning. |
-| **[prompt-engineering-skill](https://github.com/Majkey25/prompt-engineering-skill)** | Reusable prompt and agent instructions with explicit constraints, verification, and evaluation criteria. |
-| **[Selia-Weather](https://github.com/Majkey25/Selia-Weather)** | Czech weather app with provider forecasts, ČHMÚ radar, and configurable Android widgets. |
-| **[WeTheGods](https://github.com/Majkey25/WeTheGods)** | Band website built with Astro and published through GitHub Pages. |
+**[SeliaScan](https://github.com/Majkey25/ScanIt)** is my Android document scanner. You can scan a stack of pages, extract text on your phone and mark up a PDF without uploading it.
 
-<p align="right"><a href="https://github.com/Majkey25?tab=repositories"><b>And much more...</b></a></p>
+[See SeliaScan in action](https://majkey25.github.io/ScanIt/) · [Latest release](https://github.com/Majkey25/ScanIt/releases/latest)
+
+- **[Music Analyzer](https://github.com/Majkey25/music-analyzer)** started as my [STC](https://studentstc.cz/en) capstone. It turns recordings into sheet music and tabs for practice.
+- **[Selia Weather](https://github.com/Majkey25/Selia-Weather)** shows where the latest radar observations end and the rain forecast begins.
+- **[Intoniva](https://github.com/Majkey25/Intoniva)** is an Android tuner for guitar, bass and ukulele. It works entirely offline.
+- **[CzechCore](https://github.com/Majkey25/CzechCore)** is an experimental Czech proofreader I [evaluated on 8,478 sentences](https://github.com/Majkey25/CzechCore/blob/main/docs/RESEARCH_REPORT.md).
+
+[All repositories](https://github.com/Majkey25?tab=repositories)
 
 ## How I build
 
 > AI does not remove the engineer. It changes where engineering effort goes.
 >
-> From [my post on modern software engineering with AI agents](https://lnkd.in/p/duaqwHh9).
+> [My post on software engineering with AI agents](https://lnkd.in/p/duaqwHh9)
 
-~~~diff
-- Scope: implementation
-+ Scope: implementation + verification
-~~~
+A PDF can look the same after editing and still lose its selectable text, form fields and digital signatures. SeliaScan's [PDF importer](https://github.com/Majkey25/ScanIt/blob/main/app/src/main/java/com/majkeylab/scanit/PdfImport.kt) turns pages into images for drawing and annotation. I made **Save copy** write a new PDF so the original stays intact.
 
-> [!TIP]
-> I start with the problem, constraints, and failure cases.
->
-> I prefer small, understandable systems and verify behavior with tests, type checks, evals, and real app or device testing.
+## Career and education
 
-## Career so far
+<p align="center">
+  <picture>
+    <source media="(max-width: 1050px)" srcset="assets/career-mobile.svg" />
+    <img src="assets/career-timeline.svg" alt="Mechanical engineering at SPŠ Zlín, Sep 2021 to May 2025. Azure programming at the Microsoft-supported Student Trainee Center, Nov 2022 to Feb 2025. AI and full-stack development at OKsystem, Jun 2025 to Feb 2027. Software engineering at UTB Zlín, Sep 2025 to May 2030 expected. Freelance AI safety and red teaming, May to Oct 2026. Incoming AI Product Manager at Seznam.cz, Feb 2027." />
+  </picture>
+</p>
 
-![Career from 2023 through 2027. The left arrow marks an earlier start. SPŠ Zlín Mechanical Engineering, Sep 2021–May 2025. Azure Programming at the Microsoft-supported Student Trainee Center (STC), Jan 2023–Jun 2025. AI and full-stack development at OKsystem, Jun 2025–Feb 2027. Software Engineering at UTB Zlín, Sep 2025–May 2030 (expected). AI safety and red teaming, May–Oct 2026. AI Product Manager at Seznam.cz from Feb 2027. Right arrows show that Seznam.cz and UTB continue beyond the chart.](assets/career-timeline.svg)
+## Music
 
----
+I play bass and sing backing vocals in **[WETHEGODS](https://majkey25.github.io/WeTheGods/)**. I used to play in [Exhalace](https://exhalace.cz). I also play drums, guitar and saxophone, and collect vinyl records.
 
-## Outside software
+[Listen to WETHEGODS](https://open.spotify.com/artist/0t37G5AusfBBeHTv85jxj9) · [Instagram](https://www.instagram.com/_majkey_/)
 
-> [!NOTE]
-> I play drums, guitar, bass, and saxophone, and I sing. I currently play with **[WETHEGODS](https://majkey25.github.io/WeTheGods/)**, previously with **[Exhalace](https://exhalace.cz)**, and collect vinyl records.
-
-[WETHEGODS on Spotify](https://open.spotify.com/artist/0t37G5AusfBBeHTv85jxj9)
-
-<a href="https://open.spotify.com/user/an3l6poe03o6g6htrdrs0hgjy">
-  <img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/spotify.svg" width="300" alt="Recently played Spotify tracks" />
-</a>
+<p align="center">
+  <a href="https://open.spotify.com/user/an3l6poe03o6g6htrdrs0hgjy"><img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/spotify.svg" width="480" alt="Recently played Spotify tracks" /></a>
+  &nbsp;
+  <img src="assets/drums.webp" width="290" alt="Matěj Teplý playing drums on stage" />
+</p>
 
 ## GitHub activity
 
@@ -94,4 +70,4 @@ Alongside development, I study **Software Engineering at Tomas Bata University i
   <img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/pacman-contribution-graph.svg" alt="GitHub contribution activity for Majkey25" />
 </picture>
 
-[Portfolio](https://majkey25.github.io/init/) · [Support my work](https://www.buymeacoffee.com/majkey)
+[Portfolio](https://init-chat.majkeylab.workers.dev/) · [Support my work](https://www.buymeacoffee.com/majkey)

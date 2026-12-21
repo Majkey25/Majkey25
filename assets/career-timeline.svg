@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title description">
-  <title id="title">Career so far</title>
-  <desc id="description">Career from 2023 through 2027. The left arrow marks an earlier start. Mechanical Engineering at SPŠ Zlín, September 2021–May 2025. Azure Programming at the Microsoft-supported Student Trainee Center, January 2023–June 2025. AI and full-stack development at OKsystem, June 2025–February 2027. Software Engineering at UTB Zlín, September 2025–May 2030 (expected graduation). AI safety and red teaming, May–October 2026. AI Product Manager at Seznam.cz from February 2027. Right arrows mark continuing study and employment.</desc>
+  <title id="title">Career and education</title>
+  <desc id="description">The chart covers 2023 through 2027. Left arrows mark earlier starts. Mechanical Engineering at SPŠ Zlín, September 2021–May 2025. Azure Programming at the Microsoft-supported Student Trainee Center, November 2022–February 2025. AI and full-stack development at OKsystem, June 2025–February 2027. Software Engineering at UTB Zlín, September 2025–May 2030 (expected graduation). Freelance AI safety and red teaming, May–October 2026. Incoming AI Product Manager at Seznam.cz in February 2027. Right arrows mark continuing study and employment.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
     .background { fill: #ffffff; }
@@ -17,7 +17,7 @@
     }
   </style>
   <rect class="background" width="960" height="364" rx="10"/>
-  <!-- Each year spans 114 units, or 9.5 per month. The left arrow predates 2023. -->
+  <!-- Each year spans 114 units, or 9.5 per month. Left arrows mark starts before 2023. -->
   <g class="grid">
     <path d="M360 48V340 M474 48V340 M588 48V340 M702 48V340 M816 48V340 M930 48V340"/>
   </g>
@@ -38,12 +38,12 @@
   </g>
   <g class="bars">
     <rect x="360" y="78" width="275.5" height="16" rx="8" fill="#777777"/>
-    <rect x="360" y="126" width="285" height="16" rx="8" fill="#3ca0da"/>
+    <rect x="360" y="126" width="247" height="16" rx="8" fill="#3ca0da"/>
     <rect x="635.5" y="174" width="190" height="16" rx="8" fill="#58d7a1"/>
     <rect x="664" y="222" width="266" height="16" rx="8" fill="#ec741b"/>
     <rect x="740" y="270" width="57" height="16" rx="8" fill="#777777"/>
     <rect x="825.5" y="318" width="104.5" height="16" rx="8" fill="#cc0000"/>
-    <path d="M371 82l-5 4 5 4 M919 226l5 4-5 4 M919 322l5 4-5 4" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M371 82l-5 4 5 4 M371 130l-5 4 5 4 M919 226l5 4-5 4 M919 322l5 4-5 4" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g class="label">
     <text x="22" y="83">Mechanical Engineering · SPŠ Zlín</text>
@@ -55,11 +55,11 @@
   </g>
   <g class="date">
     <text x="22" y="104">Sep 2021–May 2025</text>
-    <text x="50" y="152">Azure Programming · Jan 2023–Jun 2025</text>
+    <text x="50" y="152">Azure Programming · Nov 2022–Feb 2025</text>
     <text x="50" y="200">Jun 2025–Feb 2027</text>
     <text x="50" y="248">Sep 2025–May 2030 (expected)</text>
-    <text x="22" y="296">May–Oct 2026</text>
-    <text x="50" y="344">From Feb 2027</text>
+    <text x="22" y="296">Freelance · May–Oct 2026</text>
+    <text x="50" y="344">Incoming · Feb 2027</text>
   </g>
   <!-- Embedded site icons keep the chart self-contained. Seznam.cz uses o-seznam.cz/favicon/favicon-32x32.png. -->
   <image x="22" y="307" width="20" height="20" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACfFBMVEUAAAD////////////////////////////////////////9/f3+/v79/f3////////9/f3+/v7+/v79/f3////9/f38/Pz////6+vr8/Pz8/Pz5+fn////7+/v7+/v7+/v7+/v4+Pj6+vr6+vr6+vr6+vr5+fn5+fn5+fn5+fn4+Pj4+Pj39/f39/f39/f39/f29vb29vb19fX19fX19fX19fXz8/Pz8/Pz8/Pz8/Pq6ur09PTy8vLy8vLx8fHy8vLy8vLw8PDw8PDy8vLx8fHx8fH////09PTw8PDx8fHs7Ozu7u7w8PDu7u7z8/Pv7+/w8PDq6urt7e3u7u7u7u7u7u7u7u7u7u7t7e3t7e3t7e3t7e3t7e3s7Ozt7e3+/v79/f38/Pz7+/v76en819f6+vr64eH6uLj6jIz6WFj6MjL6Pj764uL65ub3hIT0Q0P0LS32fX35+fn1t7fuNTXtKirwZGT34eHoLi7nJyfpPz/ueXn33Nz4+PjxurrhJCThJSXqdXXws7P24OD39/f27u7hSUnbISHbIyPvurr16enic3PVICDVHh7cTk7poKD15ub29vbvzs7cZmbQHx/PGxvQHh7ZVFTno6P07+/x3d3gi4vRPDzJGBjOMTHqubn19fXtz8/bgoLILCzDFRXDFhbhnZ3z7e3TbGy9EhLDKSn09PTv39+3Dw++Jyfz8/PThISxDAyyDg7amprw6enZoKC9Q0OtDw/CVFTmycny8vLp2NjVmZm/V1etHx+7TU3Ulpbt4uLw7e3ixMTQkpLIfHzCa2vFcXHVn5/mzs7y8fHx8fHo2trgw8Po19fv7e3w8PDv7+/u7u7///8WwM/rAAAAX3RSTlMADlmbyur6mlgNJp31nCUJjPv6igjTxxkx6uMuGNDMjIEm+/OdlvX0WVebmcrH6+n5+OvpyseamFhVDPScmiX6+SKKh8fGBxji5Rsu4y0VwcYYgfT5hpaZV5jI6fmXVgT7C8QAAAABYktHRAH/Ai3eAAAACXBIWXMAAADsAAAA7AF5KHG9AAAAB3RJTUUH6AUPDwAh4XX7CgAAAaVJREFUOMtjYIADRiZmFlY2NlYWdg5OBkzAxc0TDwc8vHxo0vwCgvEoQEhYBFmeTzQBA4iJI+QlJBOxAClpuH6s8kAVMhB5EdkkHECOH6xAHk04OQXOVADJKyqlIkBaekZmVnYOjKsMskQFLpubl18ABoVwIVVg+KkVQUFxSSkUlMGEitQ5GTRg7PKKSgioqq6BKyjSZNCqhYK6eiBoaGxqrkUG2gw6LVDQ2tbe3t7R2YIKdBn04Oyu7p7e3t6+/gnICvQZDCYiwKTJU6ZOnTpt+oyZcCFDFAUTJ86aPWcuEMybj1BgtAANLFy0eMmSpcugPGMGkwUYYPmKlStXQdmmDGarMcGatWvXQZnmDBbrMcGGjZs2Q5mWDFbWaLJbtm7bvmMnlGNtxcBgswsJ7N6zd9/+AwfhfFtgbNrZQ9iHDh85euz4iZOnkNQ7OIIShNNpEDhz9tz50+jAGZLkXE7jAK5ukETp7nEBK/D0giVrbx9s8h6+iIzh538RAwQEImctt6DgSyggJNQNLXcGhiEpCQ53xJK/rSIio6JjYqKjYuOsEKIAI1O/1hrBdtYAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjQtMDUtMTVUMTU6MDA6MzMrMDA6MDCsDyEGAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI0LTA1LTE1VDE1OjAwOjMzKzAwOjAw3VKZugAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAABXelRYdFJhdyBwcm9maWxlIHR5cGUgaXB0YwAAeJzj8gwIcVYoKMpPy8xJ5VIAAyMLLmMLEyMTS5MUAxMgRIA0w2QDI7NUIMvY1MjEzMQcxAfLgEigSi4A6hcRdPJCNZUAAAAASUVORK5CYII="><title>Seznam.cz logo</title></image>
