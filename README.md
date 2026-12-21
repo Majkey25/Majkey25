@@ -1,13 +1,12 @@
 <h1 align="center">
-  <img src="assets/header.svg" width="800" alt="Matěj &quot;Majkey&quot; Teplý" />
+  <img src="assets/matej-teply.png" width="14%" align="middle" alt="Portrait of Matěj Teplý" />
+  <img src="assets/header.svg" width="66%" align="middle" alt="Matěj &quot;Majkey&quot; Teplý" />
 </h1>
 <p align="center"><b>AI Engineer &amp; Backend Developer</b></p>
 
 <p align="center">
   <a href="https://init-chat.majkeylab.workers.dev/"><img src="assets/portfolio.svg" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/matejteply/"><img src="assets/linkedin.svg" alt="LinkedIn" /></a>
 </p>
-
-<img align="right" src="assets/drums.webp" width="30%" alt="Matěj Teplý playing drums on stage" />
 
 At **[OKsystem](https://www.oksystem.com/en)**, I build AI assistants that search company documents. I write the Python services that retrieve relevant passages and test whether the answers match the sources.
 
@@ -52,15 +51,17 @@ A PDF can look the same after editing and still lose its selectable text, form f
   </picture>
 </p>
 
-## Outside software
+## Music
 
 I play bass and sing backing vocals in **[WETHEGODS](https://majkey25.github.io/WeTheGods/)**. I used to play in [Exhalace](https://exhalace.cz). I also play drums, guitar and saxophone, and collect vinyl records.
 
 [Listen to WETHEGODS](https://open.spotify.com/artist/0t37G5AusfBBeHTv85jxj9) · [Instagram](https://www.instagram.com/_majkey_/)
 
-<a href="https://open.spotify.com/user/an3l6poe03o6g6htrdrs0hgjy">
-  <img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/spotify.svg" width="300" alt="Recently played Spotify tracks" />
-</a>
+<p align="center">
+  <a href="https://open.spotify.com/user/an3l6poe03o6g6htrdrs0hgjy"><img src="https://raw.githubusercontent.com/Majkey25/Majkey25/output/spotify.svg" width="480" alt="Recently played Spotify tracks" /></a>
+  &nbsp;
+  <img src="assets/drums.webp" width="290" alt="Matěj Teplý playing drums on stage" />
+</p>
 
 ## GitHub activity
 
