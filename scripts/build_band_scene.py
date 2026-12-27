@@ -1,9 +1,10 @@
 """Build a compact WTG stage mesh for GitHub's native STL viewer."""
 
+import re
 from collections import Counter
+from itertools import pairwise
 from math import cos, pi, sin, sqrt
 from pathlib import Path
-import re
 from xml.etree import ElementTree
 
 Vec2 = tuple[float, float]
@@ -333,7 +334,7 @@ def mesa_badge(center: Vec3) -> list[Triangle]:
     mesh: list[Triangle] = []
     for index, paths in enumerate(glyphs):
         for points in paths:
-            for a, b in zip(points, points[1:]):
+            for a, b in pairwise(points):
                 start = add(
                     center, ((index * 0.85 + a[0] - 1.575) * 0.22, 0, a[1] * 0.22)
                 )

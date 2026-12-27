@@ -26,6 +26,23 @@ def fetch_card() -> bytes:
     ).stdout
 
 
+def has_card_text(root: ElementTree.Element) -> bool:
+    # Follow the provider's layout containers, skipping definitions and metadata.
+    ns = "{http://www.w3.org/2000/svg}"
+    pending = [(root, False)]
+    while pending:
+        node, in_text = pending.pop()
+        if node.get("display") == "none":
+            continue
+        if not in_text and node.tag in (ns + "svg", ns + "g", ns + "a"):
+            pending.extend((child, False) for child in node)
+        elif node.tag == ns + "text" or (in_text and node.tag == ns + "tspan"):
+            if (node.text or "").strip() or any((child.tail or "").strip() for child in node):
+                return True
+            pending.extend((child, True) for child in node)
+    return False
+
+
 def validate_card(content: bytes) -> None:
     if len(content) > MAX_CARD_BYTES:
         raise ValueError("Response exceeds 2 MB")
@@ -36,7 +53,7 @@ def validate_card(content: bytes) -> None:
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         raise ValueError("Response is not an SVG")
     label, _, tracks = root.get("aria-label", "").partition(":")
-    if label != "Last played on Spotify" or not tracks.strip() or len(root) == 0:
+    if label != "Last played on Spotify" or not tracks.strip() or not has_card_text(root):
         raise ValueError("Response does not contain a Spotify history card")
 
 
