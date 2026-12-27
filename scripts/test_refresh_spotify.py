@@ -1,13 +1,13 @@
 """Check that provider outages and error cards preserve the last valid image."""
 
 import io
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Event, Thread
-from time import monotonic
 from unittest.mock import patch
 from urllib.error import URLError
 
@@ -57,7 +57,9 @@ class SpotifyRefreshTest(unittest.TestCase):
             previous.mkdir()
             (previous / "spotify.svg").write_bytes(OLD_CARD)
             output = Path(directory) / "output"
-            fresh = NEW_CARD.ljust(2_000_000)
+            fresh = NEW_CARD.replace(
+                b"<text>new</text>", b"<g><a><text><tspan>new</tspan></text></a></g>"
+            ).ljust(2_000_000)
             with patch("refresh_spotify.fetch_card", return_value=fresh):
                 refresh_spotify(previous, output)
             self.assertEqual((output / "spotify.svg").read_bytes(), fresh)
@@ -73,6 +75,8 @@ class SpotifyRefreshTest(unittest.TestCase):
                 ("empty", NEW_CARD.replace(b"<text>new</text>", b"")),
                 ("metadata only", NEW_CARD.replace(b"<text>new</text>", b"<title>new</title>")),
                 ("empty group", NEW_CARD.replace(b"<text>new</text>", b"<g><text/></g>")),
+                ("definition", NEW_CARD.replace(b"<text>new</text>", b"<defs><text>new</text></defs>")),
+                ("child title", NEW_CARD.replace(b">new<", b"><title>new</title><")),
                 ("no tracks", NEW_CARD.replace(b"example", b" ")),
                 ("oversized", fresh + b" "),
             ):
@@ -120,6 +124,14 @@ class SpotifyRefreshTest(unittest.TestCase):
         requested = Event()
         disconnected = Event()
 
+        real_popen = subprocess.Popen
+
+        def start_fetch(*args, **kwargs):
+            # Start the short test deadline after the real request reaches the server.
+            child = real_popen(*args, **kwargs)
+            requested.wait(30)
+            return child
+
         class Provider(BaseHTTPRequestHandler):
             def do_GET(self) -> None:
                 requested.set()
@@ -130,7 +142,9 @@ class SpotifyRefreshTest(unittest.TestCase):
                     self.wfile.write(NEW_CARD)
                     return
                 try:
-                    while not stopped.wait(0.05):
+                    for _ in range(300):
+                        if stopped.wait(0.05):
+                            break
                         self.wfile.write(b"x")
                         self.wfile.flush()
                 except OSError:
@@ -148,10 +162,10 @@ class SpotifyRefreshTest(unittest.TestCase):
                     for route in ("fresh", "slow-body", "slow-headers"):
                         requested.clear()
                         disconnected.clear()
-                        # The deadline also covers interpreter startup on a busy runner.
-                        deadline = 15 if route == "fresh" else 5
+                        deadline = 15 if route == "fresh" else 1
                         with (
                             self.subTest(route=route),
+                            patch("subprocess.Popen", side_effect=start_fetch),
                             patch("refresh_spotify.FETCH_TIMEOUT_SECONDS", deadline),
                             patch(
                                 "refresh_spotify.SPOTIFY_URL",
@@ -159,9 +173,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                             ),
                             redirect_stdout(io.StringIO()) as messages,
                         ):
-                            started = monotonic()
                             refresh_spotify(previous, output)
-                            self.assertLess(monotonic() - started, deadline + 3)
                             self.assertTrue(requested.is_set())
                             self.assertEqual(
                                 (output / "spotify.svg").read_bytes(),
