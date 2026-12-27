@@ -77,6 +77,8 @@ class SpotifyRefreshTest(unittest.TestCase):
                 ("empty group", NEW_CARD.replace(b"<text>new</text>", b"<g><text/></g>")),
                 ("definition", NEW_CARD.replace(b"<text>new</text>", b"<defs><text>new</text></defs>")),
                 ("child title", NEW_CARD.replace(b">new<", b"><title>new</title><")),
+                ("orphan span", NEW_CARD.replace(b"<text>new</text>", b"<g><tspan>new</tspan></g>")),
+                ("hidden", NEW_CARD.replace(b"<text>", b'<text display="none">')),
                 ("no tracks", NEW_CARD.replace(b"example", b" ")),
                 ("oversized", fresh + b" "),
             ):
@@ -166,6 +168,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                         with (
                             self.subTest(route=route),
                             patch("subprocess.Popen", side_effect=start_fetch),
+                            patch("subprocess.run", wraps=subprocess.run) as fetch,
                             patch("refresh_spotify.FETCH_TIMEOUT_SECONDS", deadline),
                             patch(
                                 "refresh_spotify.SPOTIFY_URL",
@@ -174,6 +177,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                             redirect_stdout(io.StringIO()) as messages,
                         ):
                             refresh_spotify(previous, output)
+                            self.assertEqual(fetch.call_args.kwargs["timeout"], deadline)
                             self.assertTrue(requested.is_set())
                             self.assertEqual(
                                 (output / "spotify.svg").read_bytes(),

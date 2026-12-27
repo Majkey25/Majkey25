@@ -29,15 +29,17 @@ def fetch_card() -> bytes:
 def has_card_text(root: ElementTree.Element) -> bool:
     # Follow the provider's layout containers, skipping definitions and metadata.
     ns = "{http://www.w3.org/2000/svg}"
-    pending = [root]
+    pending = [(root, False)]
     while pending:
-        node = pending.pop()
-        if node.tag in (ns + "svg", ns + "g", ns + "a"):
-            pending.extend(node)
-        elif node.tag in (ns + "text", ns + "tspan"):
+        node, in_text = pending.pop()
+        if node.get("display") == "none":
+            continue
+        if not in_text and node.tag in (ns + "svg", ns + "g", ns + "a"):
+            pending.extend((child, False) for child in node)
+        elif node.tag == ns + "text" or (in_text and node.tag == ns + "tspan"):
             if (node.text or "").strip() or any((child.tail or "").strip() for child in node):
                 return True
-            pending.extend(child for child in node if child.tag == ns + "tspan")
+            pending.extend((child, True) for child in node)
     return False
 
 
