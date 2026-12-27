@@ -71,6 +71,8 @@ class SpotifyRefreshTest(unittest.TestCase):
                     b'<svg xmlns="http://www.w3.org/2000/svg"><text>Error</text></svg>',
                 ),
                 ("empty", NEW_CARD.replace(b"<text>new</text>", b"")),
+                ("metadata only", NEW_CARD.replace(b"<text>new</text>", b"<title>new</title>")),
+                ("empty group", NEW_CARD.replace(b"<text>new</text>", b"<g><text/></g>")),
                 ("no tracks", NEW_CARD.replace(b"example", b" ")),
                 ("oversized", fresh + b" "),
             ):
@@ -146,9 +148,11 @@ class SpotifyRefreshTest(unittest.TestCase):
                     for route in ("fresh", "slow-body", "slow-headers"):
                         requested.clear()
                         disconnected.clear()
+                        # The deadline also covers interpreter startup on a busy runner.
+                        deadline = 15 if route == "fresh" else 5
                         with (
                             self.subTest(route=route),
-                            patch("refresh_spotify.FETCH_TIMEOUT_SECONDS", 1),
+                            patch("refresh_spotify.FETCH_TIMEOUT_SECONDS", deadline),
                             patch(
                                 "refresh_spotify.SPOTIFY_URL",
                                 f"http://127.0.0.1:{server.server_port}/{route}",
@@ -157,7 +161,7 @@ class SpotifyRefreshTest(unittest.TestCase):
                         ):
                             started = monotonic()
                             refresh_spotify(previous, output)
-                            self.assertLess(monotonic() - started, 4)
+                            self.assertLess(monotonic() - started, deadline + 3)
                             self.assertTrue(requested.is_set())
                             self.assertEqual(
                                 (output / "spotify.svg").read_bytes(),

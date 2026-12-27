@@ -36,7 +36,11 @@ def validate_card(content: bytes) -> None:
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         raise ValueError("Response is not an SVG")
     label, _, tracks = root.get("aria-label", "").partition(":")
-    if label != "Last played on Spotify" or not tracks.strip() or len(root) == 0:
+    has_text = any(
+        "".join(node.itertext()).strip()
+        for node in root.iter("{http://www.w3.org/2000/svg}text")
+    )
+    if label != "Last played on Spotify" or not tracks.strip() or not has_text:
         raise ValueError("Response does not contain a Spotify history card")
 
 
