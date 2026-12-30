@@ -2,7 +2,7 @@
   <img src="assets/matej-teply.png" width="14%" align="middle" alt="Portrait of Matěj Teplý" />
   <img src="assets/header.svg" width="66%" align="middle" alt="Matěj &quot;Majkey&quot; Teplý" />
 </h1>
-<p align="center"><b>AI Engineer &amp; Backend Developer</b></p>
+<p align="center"><b>AI Engineer &amp; Backend Developer · Open source contributor</b></p>
 
 <p align="center">
   <a href="https://init-chat.majkeylab.workers.dev/"><img src="assets/portfolio.svg" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/matejteply/"><img src="assets/linkedin.svg" alt="LinkedIn" /></a>
@@ -21,6 +21,12 @@ I study software engineering at **Tomas Bata University in Zlín**. Outside work
   </picture>
 </p>
 
+## Open source
+
+Other projects have merged **[255+ of my pull requests](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25&type=pullrequests)** across **19 public repositories**. That includes 211 changes to the [T3 theme gallery](https://github.com/SunkenInTime/t3-themes/pulls?q=is%3Apr+is%3Amerged+author%3AMajkey25) and 44 across the other 18 repositories.
+
+I made [T3 Code search older conversations faster](https://github.com/pingdotgg/t3code/pull/66574) and taught [Tone.js](https://github.com/Tonejs/Tone.js/pull/1565) to read notes like F♯4 and B♭3. In [music-metadata](https://github.com/Borewit/music-metadata/pull/3131), I fixed a bug that made some AIFF recordings report the wrong duration.
+
 ## Selected work
 
 **[SeliaScan](https://github.com/Majkey25/ScanIt)** is my Android document scanner. You can scan a stack of pages, extract text on your phone and mark up a PDF without uploading it.
@@ -32,7 +38,7 @@ I study software engineering at **Tomas Bata University in Zlín**. Outside work
 - **[Intoniva](https://github.com/Majkey25/Intoniva)** is an Android tuner for guitar, bass and ukulele. It works entirely offline.
 - **[CzechCore](https://github.com/Majkey25/CzechCore)** is an experimental Czech proofreader I [evaluated on 8,478 sentences](https://github.com/Majkey25/CzechCore/blob/main/docs/RESEARCH_REPORT.md).
 
-[All repositories](https://github.com/Majkey25?tab=repositories)
+[My repositories](https://github.com/Majkey25?tab=repositories&type=source)
 
 ## How I build
 
