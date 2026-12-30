@@ -23,9 +23,9 @@ I study software engineering at **Tomas Bata University in Zlín**. Outside work
 
 ## Open source
 
-Other projects have merged **[255+ of my pull requests](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25&type=pullrequests)** across **19 public repositories**. That includes 211 changes to the [T3 theme gallery](https://github.com/SunkenInTime/t3-themes/pulls?q=is%3Apr+is%3Amerged+author%3AMajkey25) and 44 across the other 18 repositories.
+My **[253+ merged pull requests](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25+-repo%3AStudentTraineeCenter%2Fmusic-analyzer&type=pullrequests)** span **18 public repositories** outside my account. Maintainers merged 42 across 17 projects. The [T3 theme gallery](https://github.com/SunkenInTime/t3-themes/pulls?q=is%3Apr+is%3Amerged+author%3AMajkey25) merged 211 through GitHub Actions.
 
-I made [T3 Code search older conversations faster](https://github.com/pingdotgg/t3code/pull/66574) and taught [Tone.js](https://github.com/Tonejs/Tone.js/pull/1565) to read notes like F♯4 and B♭3. In [music-metadata](https://github.com/Borewit/music-metadata/pull/3131), I fixed a bug that made some AIFF recordings report the wrong duration.
+I sped up [Find in Thread in T3 Code](https://github.com/pingdotgg/t3code/pull/66574) for older messages with wide gaps between columns of terminal output. I added support for notes like F♯4 and B♭3 to [Tone.js](https://github.com/Tonejs/Tone.js/pull/1565) and fixed how [music-metadata](https://github.com/Borewit/music-metadata/pull/3131) calculates the duration of some AIFF recordings.
 
 ## Selected work
 
