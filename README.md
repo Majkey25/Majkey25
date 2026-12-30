@@ -23,9 +23,14 @@ I study software engineering at **Tomas Bata University in Zlín**. Outside work
 
 ## Open source
 
-My **[253+ merged pull requests](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25+-repo%3AStudentTraineeCenter%2Fmusic-analyzer&type=pullrequests)** span **18 public repositories** outside my account. Maintainers merged 42 across 17 projects. The [T3 theme gallery](https://github.com/SunkenInTime/t3-themes/pulls?q=is%3Apr+is%3Amerged+author%3AMajkey25) merged 211 through GitHub Actions.
+Maintainers of **18 projects** have merged [more than 40 of my pull requests](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25+-user%3AStudentTraineeCenter+-repo%3ASunkenInTime%2Ft3-themes&type=pullrequests).
 
-I sped up [Find in Thread in T3 Code](https://github.com/pingdotgg/t3code/pull/66574) for older messages with wide gaps between columns of terminal output. I added support for notes like F♯4 and B♭3 to [Tone.js](https://github.com/Tonejs/Tone.js/pull/1565) and fixed how [music-metadata](https://github.com/Borewit/music-metadata/pull/3131) calculates the duration of some AIFF recordings.
+- **[T3 Code](https://github.com/pingdotgg/t3code/pull/62974)**: Loading earlier messages in one long thread took 24 seconds. The server was reading tool output that nobody had opened. Now it skips it.
+- **[TONE3000](https://github.com/tone-3000/nam-a2-engine/pulls?q=is%3Apr+is%3Amerged+author%3AMajkey25)**: The A2 engine plays guitar amp models. On microcontrollers it now starts with about 40 times fewer instructions. I also made it faster on Windows.
+- **[Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh/pull/14365)**: If you cancelled the uninstall, your login shell could already have changed. The script now asks first.
+- **[Pipenv](https://github.com/pypa/pipenv/pull/7164)**: With 600 packages already installed, `pipenv sync` dropped from 2.8 to 1.9 seconds.
+- **[smart_open](https://github.com/piskvorky/smart_open/pull/1084)**: Reading a 4 MiB line in small pieces dropped from 537 to 5 milliseconds.
+- **[music-metadata](https://github.com/Borewit/music-metadata/pulls?q=is%3Apr+is%3Amerged+author%3AMajkey25)**: I fixed the duration of some AIFF recordings and a WavPack parsing bug. I also sped up MP4 and AAC parsing.
 
 ## Selected work
 
