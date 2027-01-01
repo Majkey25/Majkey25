@@ -27,7 +27,7 @@ As of 1 January 2027, I have **[155 open pull requests](https://github.com/searc
 
 My TONE3000 proposals let guitarists [switch models with a MIDI footswitch](https://github.com/tone-3000/tone3000-plugin/pull/453) and [loop a passage](https://github.com/tone-3000/tone3000-plugin/pull/426) a little faster with each repeat. In my Windows benchmark, [indexing the preset order](https://github.com/tone-3000/tone3000-plugin/pull/486) cut the time to list 4,096 shuffled presets from **2,351 ms to 142 ms**.
 
-Maintainers have **[merged 48 of my PRs](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25+-org%3AStudentTraineeCenter+-repo%3ASunkenInTime%2Ft3-themes&type=pullrequests)** across 21 repositories. I sped up [Jest’s Windows path filtering](https://github.com/jestjs/jest/pull/16956) from 1,990 ms to 329 ms in a 30,000-file benchmark. In [Argus](https://github.com/Ray-lea/Argus/pull/645), you can hover over a device to see which apps use it most.
+Maintainers have **[merged 48 of my PRs](https://github.com/search?q=author%3AMajkey25+is%3Apr+is%3Amerged+is%3Apublic+-user%3AMajkey25+-org%3AStudentTraineeCenter+-repo%3ASunkenInTime%2Ft3-themes&type=pullrequests)** across 21 repositories. I sped up [Jest’s Windows path filtering](https://github.com/jestjs/jest/pull/16956) from 1,990 ms to 329 ms in a 30,000-file benchmark. In [Argus](https://github.com/Ray-lea/Argus/pull/645), you can hover over a GPU to see which apps use it most.
 
 ## Selected work
 
